@@ -32,6 +32,7 @@ job "demo" {
       max_parallel     = 1
       min_healthy_time = "10s"
       healthy_deadline = "2m"
+      progress_deadline = "4m"
       auto_revert      = true
       canary           = 1
       auto_promote     = true

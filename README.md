@@ -32,7 +32,24 @@ This starts Consul and Nomad in dev mode if they are not running, waits until th
 If you use your own registry, change the image name in `nomad/demo.nomad.hcl`.
 
 ## Connect the pipeline (once)
+The deploy job runs on a self-hosted runner, because GitHub's servers cannot reach a Nomad on your own machine.
 
+1. In the repo: Settings > Actions > Runners > New self-hosted runner. Choose Linux, x64, and follow the page's download steps.
+2. When you run `./config.sh`, use these answers:
+   - Runner group: press Enter (default).
+   - Runner name: `wsl-lab` (any name works).
+   - Additional labels: **`nomad-lab`**. The workflow asks for this exact label (`runs-on: [self-hosted, nomad-lab]`). If the label is different, the deploy job waits forever.
+   - Work folder: press Enter (default).
+3. The token on that page is a secret and expires quickly. Type it only in your own terminal. Never put it in the repo or in chat.
+4. Start the runner with `./run.sh` and keep that terminal open. In the Runners page it should show `Idle`.
+5. The repo is public, so in Settings > Actions > General choose "Require approval for all outside collaborators".
+
+Variables and secrets:
+
+- No secrets are needed in the repo. The workflow uses the built-in `GITHUB_TOKEN` to push the image.
+- Optional repo variable `HEALTH_PATH` (Settings > Secrets and variables > Actions > Variables). If it does not exist, the health check uses `/health`. Set it to `/missing` only for the broken-deploy demo, and delete it afterwards.
+
+The deploy job only runs on pushes to `main`, never on pull requests. Nomad and Consul must be running on the same machine as the runner (`scripts/setup.sh` starts them).
 ## Try a broken deploy
 
 1. In the repo: Settings > Secrets and variables > Actions > Variables. Add `HEALTH_PATH` with the value `/missing`.

@@ -10,6 +10,10 @@ Service: `demo` on Nomad. Deploys run from GitHub Actions (job `deploy`, on the 
 ## 2. Check for more information
 
 ```bash
+nomad job status demo
+nomad job deployments demo
+nomad job history demo | grep -E "^Version|^Stable"
+```
 
 | Command | What it tells you |
 |---|---|
