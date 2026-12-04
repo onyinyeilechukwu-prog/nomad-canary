@@ -58,4 +58,4 @@ The deploy job only runs on pushes to `main`, never on pull requests. Nomad and 
 4. To roll back by hand instead: see `docs/runbook.md`.
 5. Delete the `HEALTH_PATH` variable when you are done.
 
-In my lab, the automatic rollback took about 10 minutes and a manual `nomad job revert` took about 14 seconds.
+In my lab, the automatic rollback took about 4 minutes 22 seconds measured as the time the 'deploy' step ran until it failed and a manual `nomad job revert` took about 14 seconds.
