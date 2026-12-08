@@ -1,10 +1,12 @@
 FROM nginx:1.27-alpine-slim
 
 ARG BUILD_SHA=dev
+ARG HEALTH_CODE=200
 
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY index.html /usr/share/nginx/html/index.html
 RUN sed -i "s/__BUILD_SHA__/${BUILD_SHA}/g" /usr/share/nginx/html/index.html
+RUN sed -i "s/__HEALTH_CODE__/${HEALTH_CODE}/" /etc/nginx/nginx.conf
 
 USER nginx
 EXPOSE 8080
