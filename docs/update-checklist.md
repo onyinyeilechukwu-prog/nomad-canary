@@ -1,18 +1,27 @@
 # Checklist: reviewing the `update` settings of a Nomad job
 
-1. Is there an `update` block at all?
-2. Is `auto_revert = true`?
-3. Does the job have a real health check (`check` in the `service` block)?
-4. Does the health check test the page or port that proves the app works?
-5. Is `canary` set (a count, not a percent)?
-6. If `canary` is set, is `auto_promote` decided on purpose?
-7. Is `healthy_deadline` longer than the app's real start time?
-8. Is `min_healthy_time` long enough to catch a copy that starts and then breaks?
-9. Is `progress_deadline` a time the team is willing to wait for a bad deploy to roll back?
-10. Is `max_parallel` sensible for the size of the group?
-11. Do `restart` and `reschedule` fit with the deadlines?
-12. Does the CI deploy step fail when the deploy fails?
-13. Was the rollback tested with a deliberately broken deploy, and was the time written down?
+For each question, find the setting in the job file (or note that the default applies) and compare it with the recommended value.
+Recommended values are a starting point for a normal service job. "Lab" means what this repo uses. Defaults and rules come from the Nomad `update` documentation: https://developer.hashicorp.com/nomad/docs/job-specification/update
+
+| # | Question | Recommended value | Why (one line) |
+|---|---|---|---|
+| 1 | Is there an `update` block? | Yes, written out for every service job | The defaults are Nomad's choice, not yours |
+| 2 | Is `auto_revert` on? | `true` (default is `false`) | Without it, a failed deploy stays failed until a person acts |
+| 3 | Does the service have a health check? | Yes: an HTTP check on a page that proves the app works | The deploy is then judged on the app answering, not only on the container starting |
+| 4 | Does the check test the right thing? | The page and port the app really serves (lab: `/health` on the app port) | A wrong page fails a good app or passes a broken one |
+| 5 | Is `canary` set? | `1` or more (lab: `1`) | A canary tests the new image on an extra copy while the old copies keep serving |
+| 6 | Is `auto_promote` decided on purpose? | `true` if a pipeline must finish alone, `false` if a person must approve | If `false`, the deploy waits for `nomad deployment promote`, and a CI step waits too. With several groups, all must be `true` |
+| 7 | Is `healthy_deadline` long enough? | Longer than the slowest normal start, including the first pull of a new image on a clean node (lab: `2m`) | Too short fails good deploys, too long delays the alarm. The docs do not say whether pull time counts, so test on a node without the image |
+| 8 | Is `min_healthy_time` long enough? | At least the default `10s`, longer for slow-failing apps (lab: `10s`) | It catches a copy that starts fine and breaks seconds later |
+| 9 | Is `progress_deadline` longer than `healthy_deadline`? | Yes. A non-zero value must be greater than `healthy_deadline` (lab: `4m` against `2m`). Default is `10m` | It sets how long a bad deploy runs before Nomad rolls back. `0` means the first unhealthy copy fails the deployment (docs wording) |
+| 10 | Is `max_parallel` sensible? | `1` for small groups (default). Never `0` if you want rollbacks | `0` means forced updates instead of deployments, so there is no deployment to roll back |
+| 11 | Is the setting at the right level? | Set it in one place. A group `update` block overrides the job-level one | The docs say the blocks are merged, with the group taking precedence, so a group can silently undo a job-level `auto_revert` |
+| 12 | Do `restart` and `reschedule` fit inside the deadlines? | Total restart time well under `progress_deadline` (lab values were copied, not tuned) | A copy that keeps restarting can delay the verdict. This is my reasoning, not tested |
+| 13 | Are there at least 2 copies? | `count` of 2 or more (lab: `2`) | If one copy fails, the others keep serving, and the canary is one copy out of several |
+| 14 | How are images tagged? | By commit ID. Never `latest`. Never overwrite a tag (the lab's broken build uses `<commit>-broken`) | A revert re-runs the old job version with its old tag, so that tag must still mean the same good image |
+| 15 | Are old images kept? | Yes, for as long as a revert to that version might be needed | If the old image is gone from the registry, the revert cannot start it. The docs do not describe this case, and it was not tested in the lab |
+| 16 | Does the CI deploy step fail when the deploy fails? | Use `nomad job run` without `-detach` and without a `sleep`. It waits and exits with an error on a failed deployment | Lab: the `deploy` job turned red |
+| 17 | Was the rollback tested? | Yes: a broken image on 2 or more copies, with the time written down | A rollback nobody has tried is a guess |
 
 # Comparison: update settings in real Nomad job specs
 
