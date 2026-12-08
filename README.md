@@ -2,19 +2,19 @@
 
 A demo service that deploys to Nomad as a canary and rolls back by itself when its health check fails.
 
-Push to `main` -> GitHub Actions builds and pushes the image -> a self-hosted runner deploys it to Nomad -> Nomad starts a canary, waits for it to be healthy, promotes it, or rolls back.
+Push to `main` -> GitHub Actions builds and pushes the image -> a self-hosted runner deploys it to Nomad -> Nomad starts a canary (one extra new copy next to the old copies), waits for it to be healthy, promotes it, or throws it away and rolls back.
 
 ## What is in the repo
 
 | Path | What it is |
 |---|---|
-| `app/` | The demo service (nginx with a `/health` page) and its Dockerfile |
-| `nomad/demo.nomad.hcl` | The Nomad job: canary, auto revert, Consul health check |
-| `.github/workflows/ci.yml` | Build, test, push the image, then deploy |
+| `app/` | The demo service (nginx with a `/health` page) and its Dockerfile. A build setting, `HEALTH_CODE`, decides what `/health` answers (200 normally, 500 for the broken demo build) |
+| `nomad/demo.nomad.hcl` | The Nomad job: 2 copies, canary 1, auto revert, `healthy_deadline` 2m, `progress_deadline` 4m, Consul health check |
+| `.github/workflows/ci.yml` | Build, test, push the image, then deploy. It has a manual "broken" switch for the demo |
 | `scripts/setup.sh` | One-command lab setup |
 | `docs/runbook.md` | A deploy went bad, what do I do |
-| `docs/update-checklist.md` | Questions for reviewing any Nomad job's `update` settings |
-| `evidence/` | Screenshots from the lab demo: the broken deploy, the rollback and the CI result |
+| `docs/update-checklist.md` | Questions for reviewing any Nomad job's `update` settings, and a comparison of 7 real job specs |
+| `evidence/` | Proof from the lab demo (see "Evidence" below) |
 
 ## You need
 
@@ -31,7 +31,14 @@ This starts Consul and Nomad in dev mode if they are not running, waits until th
 
 If you use your own registry, change the image name in `nomad/demo.nomad.hcl`.
 
+## Image tags
+
+- A normal build is tagged with the commit ID.
+- The broken demo build is tagged `<commit ID>-broken`, so it never overwrites the good image of the same commit. A revert can then still pull the good image.
+- Keep old images in the registry. A revert needs the old image to exist.
+
 ## Connect the pipeline (once)
+
 The deploy job runs on a self-hosted runner, because GitHub's servers cannot reach a Nomad on your own machine.
 
 1. In the repo: Settings > Actions > Runners > New self-hosted runner. Choose Linux, x64, and follow the page's download steps.
@@ -47,15 +54,28 @@ The deploy job runs on a self-hosted runner, because GitHub's servers cannot rea
 Variables and secrets:
 
 - No secrets are needed in the repo. The workflow uses the built-in `GITHUB_TOKEN` to push the image.
-- Optional repo variable `HEALTH_PATH` (Settings > Secrets and variables > Actions > Variables). If it does not exist, the health check uses `/health`. Set it to `/missing` only for the broken-deploy demo, and delete it afterwards.
+- No variables are needed. (The workflow can read an optional repo variable `HEALTH_PATH` to change the health check page. If it does not exist, the check uses `/health`. The demo no longer needs it.)
 
-The deploy job only runs on pushes to `main`, never on pull requests. Nomad and Consul must be running on the same machine as the runner (`scripts/setup.sh` starts them).
+The deploy job only runs on pushes to `main` and on manual runs on `main`, never on pull requests. Nomad and Consul must be running on the same machine as the runner (`scripts/setup.sh` starts them).
+
 ## Try a broken deploy
 
-1. In the repo: Settings > Secrets and variables > Actions > Variables. Add `HEALTH_PATH` with the value `/missing`.
-2. Re-run the latest workflow run. The health check now asks for a page that does not exist.
-3. Watch: `nomad job status demo` and `nomad job deployments demo`. The deployment fails, Nomad rolls back by itself, and the `deploy` job turns red.
-4. To roll back by hand instead: see `docs/runbook.md`.
-5. Delete the `HEALTH_PATH` variable when you are done.
+A job's first deploy has no canary, so deploy a good version first. Check that `nomad job status demo` shows 2 healthy copies.
 
-In my lab, the automatic rollback took about 4 minutes 22 seconds measured as the time the 'deploy' step ran until it failed and a manual `nomad job revert` took about 14 seconds.
+1. In the repo: Actions > Build and push > Run workflow. Choose branch `main`, tick **broken**, and run it.
+2. The workflow builds an image whose `/health` answers 500 (tag `<commit ID>-broken`), checks that it does, pushes it, and deploys it.
+3. Watch the `deploy` step log. Nomad starts one new copy, the canary. The deployment table shows `Canaries 1` and `Placed 1`. The two old copies are not touched.
+4. The canary fails its health check. After the progress deadline (4 minutes), Nomad stops the canary and rolls back by itself, and the `deploy` job turns red.
+5. To roll back by hand instead, see `docs/runbook.md`.
+
+In the lab, the canary was removed about 4 minutes after it started, and a manual `nomad job revert` took about 14 seconds until healthy.
+
+## Evidence
+
+| File | What it shows |
+|---|---|
+| `evidence/canary_deploy_log.png` | The deploy log of a broken-image deploy (GitHub run 48123760944): only one new copy is created. The table shows `Canaries 1` and `Placed 1`. The deploy fails and rolls back |
+| `evidence/canary_live.txt` | A recording every 20 seconds (2026-12-08, 18:51 to 19:00). Two old copies stay `passing` while a third copy, the canary, is `critical`. Then the canary is removed |
+| `evidence/red_deploy_job.png` | The red `deploy` job after a failed rollout (an earlier demo, 2026-12-04) |
+| `evidence/nomad_rollback.png` | Nomad output of an automatic rollback (first demo, 2026-11-26) |
+| `evidence/manual_rollback.png` | `time nomad job revert demo 4`: about 14 seconds until healthy (first demo, 2026-11-26) |

@@ -1,0 +1,198 @@
+18:51:50
+127.0.0.1 28560 ['passing']
+127.0.0.1 25655 ['passing']
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status    Created    Modified
+2442eb24  6c6ef6b0  web         1        stop     complete  1h5m ago   1h1m ago
+13a937bf  6c6ef6b0  web         2        run      running   1h41m ago  1h1m ago
+df5a6283  6c6ef6b0  web         2        run      running   1h41m ago  1h1m ago
+18:52:11
+127.0.0.1 28560 ['passing']
+127.0.0.1 25655 ['passing']
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status    Created    Modified
+2442eb24  6c6ef6b0  web         1        stop     complete  1h5m ago   1h1m ago
+13a937bf  6c6ef6b0  web         2        run      running   1h42m ago  1h1m ago
+df5a6283  6c6ef6b0  web         2        run      running   1h42m ago  1h1m ago
+18:52:32
+127.0.0.1 28560 ['passing']
+127.0.0.1 25655 ['passing']
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status   Created    Modified
+13a937bf  6c6ef6b0  web         2        run      running  1h42m ago  1h1m ago
+df5a6283  6c6ef6b0  web         2        run      running  1h42m ago  1h1m ago
+18:52:53
+127.0.0.1 28560 ['passing']
+127.0.0.1 25655 ['passing']
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status   Created    Modified
+13a937bf  6c6ef6b0  web         2        run      running  1h42m ago  1h2m ago
+df5a6283  6c6ef6b0  web         2        run      running  1h42m ago  1h2m ago
+18:53:13
+127.0.0.1 28560 ['passing']
+127.0.0.1 25655 ['passing']
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status   Created    Modified
+13a937bf  6c6ef6b0  web         2        run      running  1h43m ago  1h2m ago
+df5a6283  6c6ef6b0  web         2        run      running  1h43m ago  1h2m ago
+18:53:34
+127.0.0.1 28560 ['passing']
+127.0.0.1 25655 ['passing']
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status   Created    Modified
+13a937bf  6c6ef6b0  web         2        run      running  1h43m ago  1h2m ago
+df5a6283  6c6ef6b0  web         2        run      running  1h43m ago  1h2m ago
+18:53:54
+127.0.0.1 28560 ['passing']
+127.0.0.1 25655 ['passing']
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status   Created    Modified
+13a937bf  6c6ef6b0  web         2        run      running  1h44m ago  1h3m ago
+df5a6283  6c6ef6b0  web         2        run      running  1h44m ago  1h3m ago
+18:54:15
+127.0.0.1 28560 ['passing']
+127.0.0.1 25655 ['passing']
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status   Created    Modified
+13a937bf  6c6ef6b0  web         2        run      running  1h44m ago  1h3m ago
+df5a6283  6c6ef6b0  web         2        run      running  1h44m ago  1h3m ago
+18:54:36
+127.0.0.1 28560 ['passing']
+127.0.0.1 20091 ['critical']
+127.0.0.1 25655 ['passing']
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status   Created    Modified
+936e76ab  6c6ef6b0  web         3        run      running  11s ago    3s ago
+13a937bf  6c6ef6b0  web         2        run      running  1h44m ago  1h3m ago
+df5a6283  6c6ef6b0  web         2        run      running  1h44m ago  1h3m ago
+18:54:56
+127.0.0.1 28560 ['passing']
+127.0.0.1 20091 ['critical']
+127.0.0.1 25655 ['passing']
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status   Created    Modified
+936e76ab  6c6ef6b0  web         3        run      running  31s ago    23s ago
+13a937bf  6c6ef6b0  web         2        run      running  1h45m ago  1h4m ago
+df5a6283  6c6ef6b0  web         2        run      running  1h45m ago  1h4m ago
+18:55:17
+127.0.0.1 28560 ['passing']
+127.0.0.1 20091 ['critical']
+127.0.0.1 25655 ['passing']
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status   Created    Modified
+936e76ab  6c6ef6b0  web         3        run      running  52s ago    44s ago
+13a937bf  6c6ef6b0  web         2        run      running  1h45m ago  1h4m ago
+df5a6283  6c6ef6b0  web         2        run      running  1h45m ago  1h4m ago
+18:55:38
+127.0.0.1 28560 ['passing']
+127.0.0.1 20091 ['critical']
+127.0.0.1 25655 ['passing']
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status   Created    Modified
+936e76ab  6c6ef6b0  web         3        run      running  1m13s ago  1m5s ago
+13a937bf  6c6ef6b0  web         2        run      running  1h45m ago  1h4m ago
+df5a6283  6c6ef6b0  web         2        run      running  1h45m ago  1h4m ago
+18:55:58
+127.0.0.1 28560 ['passing']
+127.0.0.1 20091 ['critical']
+127.0.0.1 25655 ['passing']
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status   Created    Modified
+936e76ab  6c6ef6b0  web         3        run      running  1m33s ago  1m25s ago
+13a937bf  6c6ef6b0  web         2        run      running  1h46m ago  1h5m ago
+df5a6283  6c6ef6b0  web         2        run      running  1h46m ago  1h5m ago
+18:56:19
+127.0.0.1 28560 ['passing']
+127.0.0.1 20091 ['critical']
+127.0.0.1 25655 ['passing']
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status   Created    Modified
+936e76ab  6c6ef6b0  web         3        run      running  1m54s ago  1m46s ago
+13a937bf  6c6ef6b0  web         2        run      running  1h46m ago  1h5m ago
+df5a6283  6c6ef6b0  web         2        run      running  1h46m ago  1h5m ago
+18:56:39
+127.0.0.1 28560 ['passing']
+127.0.0.1 20091 ['critical']
+127.0.0.1 25655 ['passing']
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status   Created    Modified
+936e76ab  6c6ef6b0  web         3        run      running  2m14s ago  10s ago
+13a937bf  6c6ef6b0  web         2        run      running  1h46m ago  1h5m ago
+df5a6283  6c6ef6b0  web         2        run      running  1h46m ago  1h5m ago
+18:57:00
+127.0.0.1 28560 ['passing']
+127.0.0.1 20091 ['critical']
+127.0.0.1 25655 ['passing']
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status   Created    Modified
+936e76ab  6c6ef6b0  web         3        run      running  2m35s ago  31s ago
+13a937bf  6c6ef6b0  web         2        run      running  1h47m ago  1h6m ago
+df5a6283  6c6ef6b0  web         2        run      running  1h47m ago  1h6m ago
+18:57:21
+127.0.0.1 28560 ['passing']
+127.0.0.1 20091 ['critical']
+127.0.0.1 25655 ['passing']
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status   Created    Modified
+936e76ab  6c6ef6b0  web         3        run      running  2m56s ago  52s ago
+13a937bf  6c6ef6b0  web         2        run      running  1h47m ago  1h6m ago
+df5a6283  6c6ef6b0  web         2        run      running  1h47m ago  1h6m ago
+18:57:41
+127.0.0.1 28560 ['passing']
+127.0.0.1 20091 ['critical']
+127.0.0.1 25655 ['passing']
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status   Created    Modified
+936e76ab  6c6ef6b0  web         3        run      running  3m16s ago  1m12s ago
+13a937bf  6c6ef6b0  web         2        run      running  1h47m ago  1h6m ago
+df5a6283  6c6ef6b0  web         2        run      running  1h47m ago  1h6m ago
+18:58:02
+127.0.0.1 28560 ['passing']
+127.0.0.1 20091 ['critical']
+127.0.0.1 25655 ['passing']
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status   Created    Modified
+936e76ab  6c6ef6b0  web         3        run      running  3m37s ago  1m33s ago
+13a937bf  6c6ef6b0  web         2        run      running  1h48m ago  1h7m ago
+df5a6283  6c6ef6b0  web         2        run      running  1h48m ago  1h7m ago
+18:58:23
+127.0.0.1 28560 ['passing']
+127.0.0.1 20091 ['critical']
+127.0.0.1 25655 ['passing']
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status   Created    Modified
+936e76ab  6c6ef6b0  web         3        run      running  3m58s ago  1m54s ago
+13a937bf  6c6ef6b0  web         2        run      running  1h48m ago  1h7m ago
+df5a6283  6c6ef6b0  web         2        run      running  1h48m ago  1h7m ago
+18:58:43
+127.0.0.1 28560 ['passing']
+127.0.0.1 25655 ['passing']
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status    Created    Modified
+936e76ab  6c6ef6b0  web         3        stop     complete  4m18s ago  11s ago
+13a937bf  6c6ef6b0  web         4        run      running   1h48m ago  1s ago
+df5a6283  6c6ef6b0  web         4        run      running   1h48m ago  1s ago
+18:59:04
+127.0.0.1 28560 ['passing']
+127.0.0.1 25655 ['passing']
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status    Created    Modified
+936e76ab  6c6ef6b0  web         3        stop     complete  4m39s ago  32s ago
+13a937bf  6c6ef6b0  web         4        run      running   1h49m ago  22s ago
+df5a6283  6c6ef6b0  web         4        run      running   1h49m ago  22s ago
+18:59:24
+127.0.0.1 28560 ['passing']
+127.0.0.1 25655 ['passing']
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status    Created    Modified
+936e76ab  6c6ef6b0  web         3        stop     complete  4m59s ago  52s ago
+13a937bf  6c6ef6b0  web         4        run      running   1h49m ago  42s ago
+df5a6283  6c6ef6b0  web         4        run      running   1h49m ago  42s ago
+18:59:45
+127.0.0.1 28560 ['passing']
+127.0.0.1 25655 ['passing']
+Allocations
+ID        Node ID   Task Group  Version  Desired  Status    Created    Modified
+936e76ab  6c6ef6b0  web         3        stop     complete  5m20s ago  1m13s ago
+13a937bf  6c6ef6b0  web         4        run      running   1h49m ago  1m3s ago
+df5a6283  6c6ef6b0  web         4        run      running   1h49m ago  1m3s ago
